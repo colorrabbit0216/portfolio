@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>張以聖 — 持之「以」恆 超凡入「聖」</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F3F0EA;
+      --sheet: #F3F0EA;
+      --ink: #141414;
+      --muted: #6D6A63;
+      --cobalt: #58A69E;
+      --rule: rgba(20, 20, 20, .9);
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --sans: "Inter Tight", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      --serif: "Newsreader", Georgia, serif;
+      --H: min(32vh, 26vw);
+      --cy: 42%;
+    }
+    @media (max-width: 767px) {
+      :root {
+        --H: min(34vw, 22svh);
+        --cy: 43%;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    @media (pointer: fine) {
+      html, body, a, button { cursor: none !important; }
+    }
+
+    .lbl {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 10.5px;
+      line-height: 1;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .box {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 8px;
+      border: 1px solid var(--rule);
+    }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 40;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: .5;
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      height: 76px; padding: 0 36px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--cobalt);
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand-line { width: 40px; height: 1px; background: var(--cobalt); }
+    .nav { display: flex; align-items: center; gap: 34px; }
+    .nav a { color: inherit; text-decoration: none; }
+    .burger {
+      width: 26px; height: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: none; border: 0; padding: 0; color: inherit;
+    }
+    .burger span { display: block; width: 100%; height: 1.5px; background: var(--cobalt); }
+
+    .kanji {
+      position: fixed; z-index: 1;
+      writing-mode: vertical-rl;
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 800;
+      font-size: min(19vh, 12.5vw);
+      line-height: 1.02;
+      letter-spacing: .02em;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(242, 171, 155, .55) 0 36%, transparent 40%),
+        linear-gradient(rgba(242, 171, 155, .22), rgba(242, 171, 155, .22));
+      background-size: 3px 3px, 100% 100%;
+      pointer-events: none;
+    }
+    .kanji-left { left: 2.4vw; top: 13vh; }
+    .kanji-right { right: 2.4vw; top: 9vh; }
+
+    .motto {
+      position: fixed;
+      top: 72px; left: 50%; transform: translateX(-50%);
+      z-index: 20;
+      color: var(--cobalt);
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: clamp(13px, 1.35vw, 18px);
+      letter-spacing: .22em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .floor-shadow {
+      position: fixed;
+      left: 50%; top: calc(var(--cy) + var(--H) * .47);
+      transform: translateX(-50%);
+      width: min(96vw, calc(var(--H) * 4.2));
+      height: calc(var(--H) * .28);
+      background: radial-gradient(50% 50% at 50% 40%, rgba(40, 32, 20, .30), rgba(40, 32, 20, .10) 55%, transparent 72%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .shelf {
+      position: fixed;
+      left: 0; right: 0;
+      top: calc(var(--cy) - var(--H) / 2 - 50px);
+      height: calc(var(--H) + 100px);
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      z-index: 10;
+      touch-action: pan-y;
+    }
+    .stage {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 0; height: 0;
+      transform-style: preserve-3d;
+    }
+    .tape {
+      position: absolute;
+      width: 0; height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .face {
+      position: absolute;
+      top: calc(var(--H) / -2);
+      height: var(--H);
+      backface-visibility: hidden;
+      border-radius: 3px;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .face::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: #000;
+      opacity: var(--shade, 0);
+      pointer-events: none;
+    }
+    .sp {
+      left: calc(var(--ws) / -2);
+      width: var(--ws);
+      background-color: var(--sheet);
+      background-size: 100% 100%;
+      background-position: center;
+    }
+    .sp.no-spine {
+      display: none;
+    }
+    .cv {
+      left: calc(var(--d) / -2);
+      width: var(--d);
+      box-shadow: 0 28px 48px -28px rgba(20, 16, 10, .55);
+      background-color: #141414;
+      background-size: cover;
+      background-position: center;
+      border: 4px solid var(--sheet);
+    }
+
+    .play-ring {
+      position: fixed; z-index: 25;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--cobalt);
+      background: rgba(236, 232, 224, .85);
+      display: grid; place-items: center;
+      pointer-events: none;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .play-ring svg { width: 12px; height: 12px; margin-left: 2px; fill: var(--cobalt); }
+
+    .caption {
+      position: fixed;
+      left: 50%; top: calc(var(--cy) + var(--H) / 2 + 4.5vh);
+      transform: translateX(-50%);
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      z-index: 20;
+      text-align: center;
+    }
+    .mask {
+      position: relative;
+      overflow: hidden;
+      width: min(80vw, 640px);
+      display: grid;
+      place-items: center;
+    }
+    .mask > span {
+      grid-area: 1 / 1;
+      display: block;
+      will-change: transform;
+    }
+    .cap-title {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -.015em;
+      color: var(--cobalt);
+    }
+    .cap-sub {
+      color: var(--cobalt);
+      font-size: 9.5px;
+      letter-spacing: .24em;
+    }
+    .cap-rule { width: 18px; height: 1px; background: var(--cobalt); }
+    .cap-meta {
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .arrow {
+      position: fixed;
+      top: calc(var(--cy) + var(--H) / 2 + 4.5vh + 6px);
+      width: 44px; height: 44px;
+      background: none; border: 0;
+      color: var(--cobalt);
+      display: grid; place-items: center;
+      z-index: 25;
+    }
+    .arrow-prev { left: calc(50% - min(22vw, 280px) - 22px); }
+    .arrow-next { left: calc(50% + min(22vw, 280px) - 22px); }
+    .arrow svg { width: 24px; height: 12px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+
+    .timeline {
+      position: fixed;
+      left: 36px; right: 36px; bottom: 64px;
+      height: 40px;
+      z-index: 25;
+    }
+    .tl-line {
+      position: absolute; left: 0; right: 0; top: 12px;
+      height: 1px; background: var(--cobalt); opacity: .75;
+    }
+    .tl-ticks { position: absolute; inset: 0; pointer-events: none; }
+    .tl-tick {
+      position: absolute; top: 6px; width: 1px; height: 7px;
+      background: var(--cobalt); opacity: .4;
+      transform: translateX(-.5px);
+    }
+    .tl-tick.major { top: 6px; height: 13px; opacity: .75; }
+    .tl-year {
+      position: absolute; top: 24px;
+      font-family: var(--sans); font-weight: 500; font-size: 9.5px;
+      color: var(--cobalt); transform: translateX(-50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .tl-dot {
+      position: absolute; top: 8px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--cobalt);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .tl-hit { position: absolute; inset: 0; }
+
+    .footer {
+      position: fixed; left: 36px; right: 36px; bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--cobalt); z-index: 25;
+    }
+    .footer a { color: inherit; text-decoration: none; }
+
+    .cursor {
+      position: fixed; left: 0; top: 0;
+      width: 58px; height: 58px;
+      pointer-events: none; z-index: 100;
+      transform: translate(-50%, -50%);
+      display: grid; place-items: center;
+    }
+    .c-ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      transition: transform .5s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease), opacity .4s var(--ease);
+    }
+    .c-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ink);
+      transition: transform .4s var(--ease), opacity .4s var(--ease);
+    }
+    .c-lbl {
+      position: absolute;
+      display: flex; flex-direction: column; align-items: center;
+      font-family: var(--sans); font-weight: 600; font-size: 10px;
+      line-height: 1.15; letter-spacing: .1em;
+      color: #fff;
+      opacity: 0; transform: scale(.8);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+    }
+    .cursor.open .c-ring { transform: scale(1.75); background: var(--cobalt); border-color: var(--cobalt); }
+    .cursor.open .c-dot { opacity: 0; transform: scale(0); }
+    .cursor.open .c-lbl { opacity: 1; transform: scale(1); }
+    .cursor.spine .c-ring { transform: scale(.72); }
+    .cursor.btn .c-ring { transform: scale(.55); }
+    .cursor.btn .c-dot { opacity: 0; }
+    @media (pointer: coarse), (max-width: 767px) { .cursor { display: none; } }
+
+    .detail {
+      position: fixed; inset: 0; z-index: 60;
+      background: var(--sheet);
+      display: none;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4vw;
+      padding: 110px 6vw 56px 7vw;
+      overflow-y: auto;
+      will-change: clip-path;
+    }
+    .detail.is-open { display: grid; }
+    .detail-close {
+      position: fixed; left: 36px; top: 28px; z-index: 65;
+      background: none; color: var(--ink);
+    }
+    .detail-brand {
+      position: fixed; right: 36px; top: 28px; z-index: 65;
+      color: var(--cobalt);
+    }
+    .detail-left {
+      align-self: center;
+      max-width: 520px;
+      display: grid; gap: 18px;
+    }
+    .d-mask { overflow: hidden; }
+    .d-line { will-change: transform; }
+    .d-sub { color: var(--cobalt); }
+    .d-title {
+      font-family: var(--sans); font-weight: 600;
+      font-size: clamp(40px, 4.8vw, 72px);
+      line-height: 1.05; letter-spacing: -.03em;
+      color: var(--cobalt);
+    }
+    .d-meta { color: var(--muted); }
+    .d-syn {
+      font-family: var(--serif); font-size: 17px; line-height: 1.55;
+      max-width: 42ch; color: var(--ink);
+    }
+    .d-credit {
+      font-family: var(--serif); font-style: italic; font-size: 15px;
+      color: var(--muted);
+    }
+    .d-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .d-watch {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 44px; padding: 0 22px;
+      border: 1px solid var(--cobalt);
+      background: none; color: var(--cobalt);
+      width: fit-content;
+      text-decoration: none;
+    }
+    .detail-right {
+      position: relative;
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 56vh;
+      background: #141414;
+      box-shadow: 0 20px 40px -24px rgba(20, 16, 10, .4);
+      border: 6px solid #fff;
+      overflow: hidden;
+    }
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform, opacity;
+    }
+    .preview-layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+    .preview-layer video,
+    .preview-layer iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+    .detail-right.is-preview .poster-img { display: none; }
+    .detail-right.is-preview .preview-layer { display: block; }
+
+    @media (max-width: 767px) {
+      .grain { display: none; }
+      .cv { box-shadow: 0 14px 26px -18px rgba(20, 16, 10, .45); }
+      .topbar { height: 60px; padding: 0 16px; }
+      .brand-line { width: 22px; }
+      .nav a { display: none; }
+      .motto { top: 56px; font-size: 12px; letter-spacing: .16em; }
+      .kanji { font-size: 22vw; opacity: .8; }
+      .cap-title { font-size: 26px; }
+      .arrow { top: auto; bottom: 118px; }
+      .arrow-prev { left: 12px; }
+      .arrow-next { right: 12px; left: auto; }
+      .timeline { left: 16px; right: 16px; bottom: 54px; }
+      .footer { left: 16px; right: 16px; bottom: 18px; }
+      .detail {
+        grid-template-columns: 1fr;
+        padding: 84px 20px 48px;
+        gap: 24px;
+      }
+      .detail-right { order: -1; }
+      .media-box { width: 100%; height: auto; }
+      .d-title { font-size: 38px; }
+      .detail-close { left: 16px; top: 18px; }
+      .detail-brand { right: 16px; top: 18px; }
+    }
+
+    #probe { position: fixed; height: var(--H); width: 0; visibility: hidden; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="probe"></div>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <a href="#" class="lbl" data-btn>張以聖 CHANG YI-SHENG</a>
+      <span class="brand-line"></span>
+      <span class="lbl">FILM ARCHIVE</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="lbl" data-btn>FILMS</a>
+      <a href="#" class="lbl" data-btn>GRAPHIC</a>
+      <a href="#" class="lbl" data-btn>ABOUT</a>
+      <button class="burger" aria-label="Menu" data-btn><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <div class="motto">持之「以」恆 超凡入「聖」</div>
+
+  <div class="kanji kanji-left">映画</div>
+  <div class="kanji kanji-right">の記憶</div>
+
+  <div class="floor-shadow"></div>
+
+  <section class="shelf" id="shelf">
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <div class="play-ring" id="playRing">
+    <svg viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+  </div>
+
+  <div class="caption">
+    <div class="mask"><span class="cap-title" id="capTitle"></span></div>
+    <div class="mask"><span class="lbl cap-sub" id="capSub"></span></div>
+    <div class="cap-rule"></div>
+    <div class="mask"><span class="cap-meta" id="capMeta"></span></div>
+  </div>
+
+  <button class="arrow arrow-prev" id="prevBtn" aria-label="Previous" data-btn>
+    <svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23"/></svg>
+  </button>
+  <button class="arrow arrow-next" id="nextBtn" aria-label="Next" data-btn>
+    <svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0"/></svg>
+  </button>
+
+  <div class="timeline" id="timeline" data-btn>
+    <div class="tl-line"></div>
+    <div class="tl-ticks" id="tlTicks"></div>
+    <div class="tl-dot" id="tlDot"></div>
+    <div class="tl-hit" id="tlHit"></div>
+  </div>
+
+  <footer class="footer">
+    <span class="lbl">© 張以聖 CHANG YI-SHENG. ALL RIGHTS RESERVED.</span>
+    <span class="lbl"><a href="#" data-btn>FB</a> / <a href="#" data-btn>IG</a></span>
+  </footer>
+
+  <div class="cursor" id="cursor">
+    <div class="c-ring"></div>
+    <div class="c-dot"></div>
+    <div class="c-lbl"><span>OPEN</span><span>開く</span></div>
+  </div>
+
+  <section class="detail" id="detail">
+    <button class="detail-close box lbl" id="detailClose" data-btn>CLOSE / 閉じる</button>
+    <div class="detail-brand brand">
+      <span class="lbl">張以聖</span>
+      <span class="brand-line"></span>
+      <span class="lbl">FILM ARCHIVE</span>
+    </div>
+
+    <div class="detail-left">
+      <div class="d-mask"><div class="d-line lbl d-sub" id="dSub"></div></div>
+      <div class="d-mask"><h1 class="d-line d-title" id="dTitle"></h1></div>
+      <div class="d-mask"><div class="d-line lbl d-meta" id="dMeta"></div></div>
+      <div class="d-mask"><p class="d-line d-syn" id="dSyn"></p></div>
+      <div class="d-mask"><p class="d-line d-credit" id="dCredit"></p></div>
+      <div class="d-mask">
+        <div class="d-line d-actions">
+          <a class="lbl d-watch" id="dWatch" href="#" target="_blank" rel="noopener" data-btn>WATCH FULL FILM / 完整影片</a>
+          <button type="button" class="lbl d-watch" id="dMuteBtn" data-btn>UNMUTE / 開啟聲音</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-right" id="detailRight">
+      <div class="media-box" id="mediaBox">
+        <img class="poster-img" id="posterImg" alt="" decoding="async" />
+        <div class="preview-layer" id="previewLayer">
+          <video id="previewVideo" playsinline muted loop preload="metadata"></video>
+          <iframe id="previewFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const FILMS = [
+      {
+        id: "ruyan",
+        title: "如煙",
+        romaji: "RU YAN",
+        kanji: "2024 新北市學生影像新星獎",
+        year: 2024,
+        month: 6,
+        genre: "親情喜劇",
+        min: "16:41",
+        vertical: false,
+        credit: "剪輯 / 特效 / 調光 — 張以聖 (Chang Yi-Sheng)",
+        syn: "2024 新北市學生影像新星獎參賽作品。擔任全片剪輯、視覺特效與調光。",
+        spineUrl: "images/ruyan-spine.jpg",
+        coverUrl: "https://i.ytimg.com/vi/d2KCzhIh5IE/maxresdefault.jpg",
+        previewUrl: "",
+        startSec: 10,
+        endSec: 35,
+        videoUrl: "https://www.youtube.com/watch?v=d2KCzhIh5IE"
+      },
+      {
+        id: "rope-superman",
+        title: "繩子超人-好險「繩」救援",
+        romaji: "ROPE SUPERMAN",
+        kanji: "遠雄人壽第六屆金險獎入圍",
+        year: 2024,
+        month: 8,
+        genre: "微電影",
+        min: "02:30",
+        vertical: false,
+        credit: "影像製作 — 張以聖 (Chang Yi-Sheng)",
+        syn: "2024 年 8 月微電影作品，遠雄人壽第六屆金險獎「好險“繩”救援」入圍作品，以幽默超人視角呈現提前準備與校園日常救援。",
+        spineUrl: "images/rope-superman-spine.jpg",
+        coverUrl: "images/rope-superman-cover.jpg",
+        previewUrl: "",
+        startSec: 0,
+        endSec: 25,
+        videoUrl: "https://youtu.be/ZowKSuDbKVo?si=72T_5OmFUGPBoFKU"
+      },
+      {
+        id: "my-gf",
+        title: "我的臭屁女友",
+        romaji: "MY COCKY GIRLFRIEND",
+        kanji: "愛情喜劇",
+        year: 2026,
+        month: 1,
+        genre: "愛情喜劇",
+        min: "19:09",
+        vertical: false,
+        credit: "剪輯助理 / 動畫合成 — 張以聖 (Chang Yi-Sheng)",
+        syn: "2026 年愛情喜劇作品，負責剪輯助理與動畫合成。",
+        spineUrl: "images/my-gf-spine.jpg",
+        coverUrl: "images/my-gf-cover.jpg",
+        previewUrl: "",
+        startSec: 15,
+        endSec: 40,
+        videoUrl: "https://youtu.be/k4KVcGEJ1lA?si=DqkJ_rDFrEUJMy-e"
+      },
+      {
+        id: "hazigo",
+        title: "Hazigo 營隊動畫廣告",
+        romaji: "HAZIGO CAMP AD",
+        kanji: "商業動畫廣告",
+        year: 2023,
+        month: 10,
+        genre: "商業動畫廣告",
+        min: "00:30",
+        vertical: false,
+        credit: "動畫 / 剪輯 — 張以聖 (Chang Yi-Sheng)",
+        syn: "2023 年 10 月商業動畫廣告作品，負責動態動畫製作與剪輯。",
+        spineUrl: "images/hazigo-spine.jpg",
+        coverUrl: "images/hazigo-cover.jpg",
+        previewUrl: "",
+        startSec: 0,
+        endSec: 20,
+        videoUrl: "https://youtube.com/shorts/50fUYZwr7Hg?si=Ft8gwDUTik1Gffsr"
+      }
+    ];
+
+    const LOOP_COUNT = Math.max(24, FILMS.length * 8);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 767;
+    const stage = document.getElementById("stage");
+    const probe = document.getElementById("probe");
+    const playRing = document.getElementById("playRing");
+    const cursorEl = document.getElementById("cursor");
+    const detailEl = document.getElementById("detail");
+    const posterImg = document.getElementById("posterImg");
+    const detailRight = document.getElementById("detailRight");
+    const mediaBox = document.getElementById("mediaBox");
+    const previewVideo = document.getElementById("previewVideo");
+    const previewFrame = document.getElementById("previewFrame");
+    const muteBtn = document.getElementById("dMuteBtn");
+
+    const capTitleEl = document.getElementById("capTitle");
+    const capSubEl = document.getElementById("capSub");
+    const capMetaEl = document.getElementById("capMeta");
+    const capTitleMask = capTitleEl.parentElement;
+    const capSubMask = capSubEl.parentElement;
+    const capMetaMask = capMetaEl.parentElement;
+    const titleClass = capTitleEl.className;
+    const subClass = capSubEl.className;
+    const metaClass = capMetaEl.className;
+
+    let H = 0, ws = 0, d = 0, gap = 0, U = 0, P = 1400, XS = [];
+    let W = window.innerWidth, VH = window.innerHeight, cy = 0;
+
+    function measure() {
+      W = window.innerWidth; VH = window.innerHeight;
+      H = probe.getBoundingClientRect().height || 240;
+      ws = H * 142 / 640;
+      d = H * 16 / 9;
+      gap = H * .045;
+      U = W < 768 ? H * 1.45 : H * 1.8;
+      cy = VH * (W < 768 ? .43 : .42);
+      document.documentElement.style.setProperty("--ws", ws + "px");
+      document.documentElement.style.setProperty("--d", d + "px");
+
+      XS = [0];
+      let acc = 0;
+      const maxU = Math.ceil(U * 3);
+      for (let u = 0; u < maxU; u += 2) {
+        acc += 2 / (1 + Math.pow(u / U, 1.6));
+        XS.push(acc);
+      }
+    }
+    measure();
+    window.addEventListener("resize", measure);
+
+    const tapes = [];
+    for (let v = 0; v < LOOP_COUNT; v++) {
+      const film = FILMS[v % FILMS.length];
+      const el = document.createElement("div");
+      el.className = "tape";
+      const sp = document.createElement("div");
+      sp.className = "face sp" + (film.spineUrl ? "" : " no-spine");
+      if (film.spineUrl) sp.style.backgroundImage = `url("${film.spineUrl}")`;
+      const cv = document.createElement("div");
+      cv.className = "face cv";
+      cv.style.backgroundImage = `url("${film.coverUrl}")`;
+      el.append(sp, cv);
+      stage.appendChild(el);
+      tapes.push({ v, film, el, sp, cv, lift: 0, hover: false });
+    }
+
+    const MIN_YEAR = 2023, MAX_YEAR = 2026;
+    const tlTicks = document.getElementById("tlTicks");
+    for (let yr = MIN_YEAR; yr <= MAX_YEAR; yr += 1) {
+      if (yr === MIN_YEAR || yr === MAX_YEAR) {
+        const pct = ((yr - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
+        const t = document.createElement("div");
+        t.className = "tl-tick major";
+        t.style.left = pct + "%";
+        tlTicks.appendChild(t);
+      }
+    }
+    const tlYearEl = document.createElement("div");
+    tlYearEl.className = "tl-year";
+    tlTicks.appendChild(tlYearEl);
+
+    let T = 0, s = 0, activeIdx = -1, dotYear = FILMS[0].year + ((FILMS[0].month || 1) - 1) / 12;
+    let dragging = false, dragMoved = false, startX = 0, startY = 0, T0 = 0, wheelTimer = null;
+    let mx = W / 2, my = VH / 2, cx = mx, cyCur = my;
+    let tiltX = 0, tiltY = 0, detailOpen = false, detailAnims = [];
+    let currentDetailFilm = null, previewPlaying = false;
+
+    const halfLoop = LOOP_COUNT / 2;
+    const smoothstep = x => {
+      const t = Math.max(0, Math.min(1, x));
+      return t * t * (3 - 2 * t);
+    };
+    const rel = (v, sVal) => {
+      let r = ((v - sVal) % LOOP_COUNT + LOOP_COUNT) % LOOP_COUNT;
+      if (r >= halfLoop) r -= LOOP_COUNT;
+      return r;
+    };
+    const B = r => Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : (r > 0 ? .5 : -.5);
+    const F = r => r * (ws + gap) + (d - ws + 3.5 * gap) * B(r);
+    const scl = u => 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+    const xsc = u => {
+      const idx = Math.min(XS.length - 1, Math.floor(Math.abs(u) / 2));
+      return (u < 0 ? -1 : 1) * XS[idx];
+    };
+    const filmTime = f => f.year + ((f.month || 1) - 1) / 12;
+
+    function swapText(maskEl, clsName, text, dir) {
+      const next = document.createElement("span");
+      next.className = clsName;
+      next.textContent = text;
+      const olds = Array.from(maskEl.children);
+      maskEl.appendChild(next);
+      if (reducedMotion || !olds.length) {
+        olds.forEach(o => o.remove());
+        return;
+      }
+      const dSign = dir >= 0 ? 1 : -1;
+      next.animate(
+        [{ transform: `translateY(${dSign * 105}%)` }, { transform: "translateY(0)" }],
+        { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
+      );
+      olds.forEach(o => {
+        const anim = o.animate(
+          [{ transform: getComputedStyle(o).transform === "none" ? "translateY(0)" : getComputedStyle(o).transform }, { transform: `translateY(${-dSign * 105}%)` }],
+          { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
+        );
+        anim.onfinish = () => o.remove();
+      });
+    }
+
+    function updateCaption(idx, dir) {
+      const f = FILMS[idx];
+      swapText(capTitleMask, titleClass, f.title, dir);
+      swapText(capSubMask, subClass, `${f.romaji} / ${f.kanji}`, dir);
+      swapText(capMetaMask, metaClass, `${f.year} — ${f.genre}`, dir);
+    }
+
+    function getYtId(url) {
+      if (!url) return "";
+      const m = url.match(/(?:v=|youtu\.be\/|shorts\/)([^&?/]+)/);
+      return m ? m[1] : "";
+    }
+
+    function stopPreview() {
+      previewPlaying = false;
+      detailRight.classList.remove("is-preview");
+      previewVideo.pause();
+      previewVideo.removeAttribute("src");
+      previewVideo.load();
+      previewFrame.src = "";
+    }
+
+    function startPreview(film) {
+      if (!film || previewPlaying) return;
+      const ytId = getYtId(film.videoUrl);
+      if (!film.previewUrl && !ytId) return;
+
+      previewPlaying = true;
+      detailRight.classList.add("is-preview");
+
+      if (film.previewUrl) {
+        previewFrame.style.display = "none";
+        previewFrame.src = "";
+        previewVideo.style.display = "block";
+        previewVideo.muted = true;
+        previewVideo.src = film.previewUrl;
+        previewVideo.currentTime = film.startSec || 0;
+        previewVideo.play().catch(() => {});
+        muteBtn.style.display = "inline-flex";
+        muteBtn.textContent = previewVideo.muted ? "UNMUTE / 開啟聲音" : "MUTE / 靜音";
+      } else if (ytId) {
+        previewVideo.style.display = "none";
+        previewVideo.pause();
+        previewVideo.removeAttribute("src");
+        previewFrame.style.display = "block";
+        const start = film.startSec ? `&start=${film.startSec}` : "";
+        const end = film.endSec ? `&end=${film.endSec}` : "";
+        previewFrame.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&playsinline=1&rel=0${start}${end}`;
+        muteBtn.style.display = "none";
+      }
+    }
+
+    muteBtn.addEventListener("click", () => {
+      if (!currentDetailFilm || !currentDetailFilm.previewUrl) return;
+      previewVideo.muted = !previewVideo.muted;
+      muteBtn.textContent = previewVideo.muted ? "UNMUTE / 開啟聲音" : "MUTE / 靜音";
+    });
+
+    mediaBox.addEventListener("pointerenter", e => {
+      if (e.pointerType === "mouse" && detailOpen && currentDetailFilm) {
+        startPreview(currentDetailFilm);
+      }
+    });
+    mediaBox.addEventListener("pointerleave", e => {
+      if (e.pointerType === "mouse" && detailOpen) {
+        stopPreview();
+      }
+    });
+
+    function openDetail(film) {
+      if (detailOpen) return;
+      detailOpen = true;
+      currentDetailFilm = film;
+      s = T = Math.round(T);
+      stopPreview();
+
+      document.getElementById("dSub").textContent = `${film.romaji} / ${film.kanji}`;
+      document.getElementById("dTitle").textContent = film.title;
+      document.getElementById("dMeta").textContent = `${film.year} / ${film.genre} / ${film.min}`;
+      document.getElementById("dSyn").textContent = film.syn;
+      document.getElementById("dCredit").textContent = film.credit;
+
+      const watchBtn = document.getElementById("dWatch");
+      if (film.videoUrl) {
+        watchBtn.style.display = "inline-flex";
+        watchBtn.href = film.videoUrl;
+      } else {
+        watchBtn.style.display = "none";
+      }
+
+      posterImg.alt = film.title;
+      posterImg.src = film.coverUrl;
+
+      const activeTape = tapes.find(t => Math.abs(rel(t.v, s)) < .5);
+      const rect = activeTape ? activeTape.cv.getBoundingClientRect() : { top: cy - H / 2, left: W / 2 - d / 2, right: W / 2 + d / 2, bottom: cy + H / 2 };
+      const top = Math.max(0, rect.top), left = Math.max(0, rect.left);
+      const right = Math.max(0, W - rect.right), bottom = Math.max(0, VH - rect.bottom);
+
+      detailEl.classList.add("is-open");
+      detailAnims.forEach(a => a.cancel());
+      detailAnims = [];
+
+      const dur = reducedMotion ? 1 : 420;
+      detailAnims.push(detailEl.animate(
+        [{ clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)` }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }],
+        { duration: dur, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
+      ));
+
+      detailAnims.push(posterImg.animate(
+        [{ opacity: 0.25, transform: "scale(1.04)" }, { opacity: 1, transform: "scale(1)" }],
+        { duration: reducedMotion ? 1 : 380, delay: reducedMotion ? 0 : 80, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
+      ));
+
+      document.querySelectorAll(".d-line").forEach((el, i) => {
+        detailAnims.push(el.animate(
+          [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }],
+          { duration: reducedMotion ? 1 : 420, delay: reducedMotion ? 0 : 90 + i * 35, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
+        ));
+      });
+
+      if (isTouchDevice || window.matchMedia("(pointer: coarse)").matches) {
+        startPreview(film);
+      }
+    }
+
+    function closeDetail() {
+      if (!detailOpen) return;
+      stopPreview();
+      const activeTape = tapes.find(t => Math.abs(rel(t.v, s)) < .5);
+      const rect = activeTape ? activeTape.cv.getBoundingClientRect() : { top: cy - H / 2, left: W / 2 - d / 2, right: W / 2 + d / 2, bottom: cy + H / 2 };
+      const top = Math.max(0, rect.top), left = Math.max(0, rect.left);
+      const right = Math.max(0, W - rect.right), bottom = Math.max(0, VH - rect.bottom);
+
+      const anim = detailEl.animate(
+        [{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)` }],
+        { duration: reducedMotion ? 1 : 340, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
+      );
+      anim.onfinish = () => {
+        detailEl.classList.remove("is-open");
+        detailAnims.forEach(a => a.cancel());
+        detailAnims = [];
+        detailOpen = false;
+        currentDetailFilm = null;
+      };
+    }
+
+    document.getElementById("detailClose").addEventListener("click", closeDetail);
+
+    tapes.forEach(t => {
+      t.el.addEventListener("pointerenter", () => { t.hover = true; });
+      t.el.addEventListener("pointerleave", () => { t.hover = false; });
+      t.el.addEventListener("click", e => {
+        e.stopPropagation();
+        if (dragMoved) return;
+        const r = rel(t.v, s);
+        if (Math.abs(r) < 0.65) openDetail(t.film);
+        else T = Math.round(T + r);
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => { if (!detailOpen) T -= 1; });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (!detailOpen) T += 1; });
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDetail();
+      if (detailOpen) return;
+      if (e.key === "ArrowLeft") T -= 1;
+      if (e.key === "ArrowRight") T += 1;
+      if (e.key === "Enter") openDetail(FILMS[((Math.round(s) % FILMS.length) + FILMS.length) % FILMS.length]);
+    });
+
+    const shelfEl = document.getElementById("shelf");
+    shelfEl.addEventListener("pointerdown", e => {
+      if (detailOpen) return;
+      dragging = true; dragMoved = false; startX = e.clientX; startY = e.clientY; T0 = T;
+    });
+    window.addEventListener("pointermove", e => {
+      mx = e.clientX; my = e.clientY;
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 12) dragMoved = true;
+      if (dragMoved) T = T0 - dx / (ws + gap);
+    });
+    window.addEventListener("pointerup", e => {
+      if (!dragging) return;
+      const wasDragged = dragMoved;
+      dragging = false;
+      if (wasDragged) {
+        T = Math.round(T);
+      } else {
+        const onCenterCover = Math.abs(e.clientX - W / 2) < 0.62 * d && Math.abs(e.clientY - cy) < 0.62 * H;
+        if (onCenterCover && Math.abs(T - s) < 0.45) {
+          const curIdx = ((Math.round(s) % FILMS.length) + FILMS.length) % FILMS.length;
+          openDetail(FILMS[curIdx]);
+        }
+      }
+      setTimeout(() => { dragMoved = false; }, 20);
+    });
+    window.addEventListener("pointercancel", () => {
+      dragging = false;
+      dragMoved = false;
+    });
+
+    window.addEventListener("wheel", e => {
+      if (detailOpen) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      T += (delta / (ws + gap)) * .5;
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => { T = Math.round(T); }, 160);
+    }, { passive: true });
+
+    document.getElementById("tlHit").addEventListener("click", e => {
+      if (detailOpen) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const yr = MIN_YEAR + ((e.clientX - rect.left) / rect.width) * (MAX_YEAR - MIN_YEAR);
+      let bestIdx = 0, bestDiff = Infinity;
+      FILMS.forEach((f, i) => {
+        const diff = Math.abs(filmTime(f) - yr);
+        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+      });
+      const curIdx = ((Math.round(T) % FILMS.length) + FILMS.length) % FILMS.length;
+      let delta = bestIdx - curIdx;
+      const halfF = FILMS.length / 2;
+      if (delta > halfF) delta -= FILMS.length;
+      if (delta < -halfF) delta += FILMS.length;
+      T = Math.round(T) + delta;
+    });
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (reducedMotion) s = T;
+      else s += (T - s) * (1 - Math.exp(-(dragging ? 18 : 5.2) * dt));
+
+      if (s > LOOP_COUNT * 4 || s < -LOOP_COUNT * 4) {
+        const shift = Math.round(s / LOOP_COUNT) * LOOP_COUNT;
+        s -= shift; T -= shift;
+      }
+
+      const curIdx = ((Math.round(s) % FILMS.length) + FILMS.length) % FILMS.length;
+      if (curIdx !== activeIdx) {
+        const dir = activeIdx === -1 ? 1 : (T - s >= 0 ? 1 : -1);
+        activeIdx = curIdx;
+        updateCaption(activeIdx, dir);
+      }
+
+      const f0 = Math.floor(s), frac = s - f0;
+      const y0 = filmTime(FILMS[((f0 % FILMS.length) + FILMS.length) % FILMS.length]);
+      const y1 = filmTime(FILMS[(((f0 + 1) % FILMS.length) + FILMS.length) % FILMS.length]);
+      const targetYear = y0 + (y1 - y0) * frac;
+      if (reducedMotion) dotYear = targetYear;
+      else dotYear += (targetYear - dotYear) * (1 - Math.exp(-14 * dt));
+      const dotPct = ((dotYear - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
+      document.getElementById("tlDot").style.left = dotPct + "%";
+      tlYearEl.style.left = dotPct + "%";
+      tlYearEl.textContent = FILMS[curIdx].year;
+
+      const settled = Math.abs(T - s) < .3;
+      const onCover = !detailOpen && settled && Math.abs(mx - W / 2) < .55 * d && Math.abs(my - cy) < .55 * H;
+      const targetTY = onCover ? ((mx - W / 2) / (.55 * d)) * 8 : ((mx - W / 2) / W) * 4;
+      const targetTX = onCover ? -((my - cy) / (H / 2)) * 5 : 0;
+      const tiltEase = 1 - Math.exp(-7 * dt);
+      tiltY += (targetTY - tiltY) * tiltEase;
+      tiltX += (targetTX - tiltX) * tiltEase;
+
+      const ringScale = detailOpen ? 0 : smoothstep(1 - Math.abs(T - s) * 3);
+      playRing.style.left = (W / 2 - d / 2 - 6) + "px";
+      playRing.style.top = (cy + .36 * H) + "px";
+      playRing.style.transform = `translate(-50%, -50%) scale(${ringScale})`;
+
+      for (let i = 0; i < tapes.length; i++) {
+        const t = tapes[i];
+        const r = rel(t.v, s);
+        const u = F(r);
+        if (Math.abs(u) > U * 1.95) {
+          t.el.style.display = "none";
+          continue;
+        }
+        t.el.style.display = "block";
+        const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
+        const sc = scl(u);
+        const k = 1 / sc;
+
+        const targetLift = (t.hover && Math.abs(r) > .5) ? 1 : 0;
+        if (reducedMotion) t.lift = targetLift;
+        else t.lift += (targetLift - t.lift) * (1 - Math.exp(-12 * dt));
+
+        // 只讓右側書脊（r > 0.5）往左靠一點點，依遠近 (1 - o) 漸進收斂
+        const rightSpineShift = (r > 0.5)
+          ? -(1 - o) * (d * 0.15)
+          : 0;
+        const z = P * (1 - k) + o * H * .1;
+        const x = xsc(u) * k + rightSpineShift;
+        const y = (H * .5 * (1 - sc) * .42 + o * H * .012 - t.lift * H * .05) * k;
+        const ry = (u < 0 ? -1 : 1) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o;
+        const rx = tiltX * o;
+
+        t.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        t.el.style.zIndex = Math.round(3000 + z);
+
+        t.sp.style.transform = `translateZ(${d / 2}px)`;
+        t.cv.style.transform = `rotateY(90deg) translateZ(${ws / 2}px)`;
+        t.sp.style.setProperty("--shade", Math.min(.6, o * .55 + (1 - sc) * .32));
+        t.cv.style.setProperty("--shade", (1 - o) * .82);
+      }
+
+      const cEase = 1 - Math.exp(-16 * dt);
+      cx += (mx - cx) * cEase;
+      cyCur += (my - cyCur) * cEase;
+      cursorEl.style.left = cx + "px";
+      cursorEl.style.top = cyCur + "px";
+
+      const elUnder = document.elementFromPoint(mx, my);
+      const isBtn = elUnder && elUnder.closest("[data-btn]");
+      const isSpine = !onCover && !isBtn && elUnder && elUnder.closest(".tape");
+      cursorEl.classList.toggle("open", onCover);
+      cursorEl.classList.toggle("btn", Boolean(isBtn));
+      cursorEl.classList.toggle("spine", Boolean(isSpine));
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
